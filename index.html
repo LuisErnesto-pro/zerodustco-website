@@ -844,11 +844,15 @@ form.addEventListener('submit', async e => {
   const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = T('Sending...');
   try {
     const r = await fetch('https://formsubmit.co/ajax/info@zerodustco.com', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
-    if (!r.ok) throw 0;
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) === 'false') throw 0;
     msg.textContent = T("Thanks! Your request is in. We'll reach out soon to set up a walkthrough.");
     form.reset();
   } catch {
+    /* backup: open the visitor's email app with the request already filled in, so the lead is never lost */
+    const body = Object.entries(data).filter(([k, v]) => k[0] !== '_' && v).map(([k, v]) => k + ': ' + v).join('\n');
     msg.textContent = T('We could not send this from here. Please call or text (623) 498-7514, or email info@zerodustco.com.');
+    location.href = 'mailto:info@zerodustco.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
   } finally { btn.disabled = false; }
 });
 
