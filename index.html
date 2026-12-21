@@ -837,6 +837,7 @@ grimeSize();
 new ResizeObserver(() => { if (Math.round(pane.getBoundingClientRect().width) !== GW) grimeSize(); }).observe(pane);
 
 /* ---------- bid form ---------- */
+const W3F_KEY = 'PASTE-WEB3FORMS-KEY'; /* Web3Forms access key for info@zerodustco.com (public by design) */
 const form = $('#form'), msg = $('#msg'), mailbid = $('#mailbid');
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -848,7 +849,10 @@ form.addEventListener('submit', async e => {
   mailbid.hidden = true;
   const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = T('Sending...');
   try {
-    const r = await fetch('https://formsubmit.co/ajax/info@zerodustco.com', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
+    const ctl = new AbortController(); const tmo = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch('https://api.web3forms.com/submit', {method:'POST', signal: ctl.signal, headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({access_key: W3F_KEY, subject: data._subject, from_name: 'Zero Dust Co. website', replyto: data.email, ...Object.fromEntries(Object.entries(data).filter(([k]) => k[0] !== '_'))})});
+    clearTimeout(tmo);
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) === 'false') throw 0;
     msg.textContent = T("Thanks! Your request is in. We'll reach out soon to set up a walkthrough.");
