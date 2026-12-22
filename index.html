@@ -875,7 +875,7 @@ const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acc
 for (let n; (n = walk.nextNode());) { const k = n.nodeValue.trim(); if (ES[k]) tnodes.push({n, en: n.nodeValue, k}); }
 document.querySelectorAll('[aria-label]').forEach(el => { const k = el.getAttribute('aria-label'); if (ES[k]) anodes.push({el, k}); });
 const titleEN = document.title;
-function setLang(l){
+function setLang(l, save){
   lang = l === 'es' ? 'es' : 'en';
   document.documentElement.lang = lang;
   tnodes.forEach(o => o.n.nodeValue = lang === 'es' ? o.en.replace(o.k, ES[o.k]) : o.en);
@@ -883,12 +883,13 @@ function setLang(l){
   document.title = T(titleEN);
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   if (msg.textContent) msg.textContent = '';
-  try { localStorage.setItem('zdc-lang', lang); } catch {}
+  if (save) try { localStorage.setItem('zdc-lang-choice', lang); } catch {}
   rail();
 }
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
-let saved = null; try { saved = localStorage.getItem('zdc-lang'); } catch {}
-setLang(location.hash === '#es' ? 'es' : saved || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'));
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l, true)));
+/* English by default. Spanish only from a #es link (Spanish QR) or a tap on ES; only a tap is remembered. */
+let saved = null; try { localStorage.removeItem('zdc-lang'); saved = localStorage.getItem('zdc-lang-choice'); } catch {}
+setLang(location.hash === '#es' ? 'es' : saved || 'en');
 $('#qform').addEventListener('submit', e => {
   e.preventDefault();
   $('#name').value = $('#qname').value; $('#phone').value = $('#qphone').value; $('#ptype').value = $('#qtype').value;
