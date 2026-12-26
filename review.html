@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a review | Zero Dust Co.</title>
+<meta name="description" content="Tell us how your Zero Dust Co. construction clean went.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23111214'/%3E%3Ccircle cx='100' cy='100' r='52' fill='none' stroke='%23F2B630' stroke-width='24'/%3E%3Cline x1='50' y1='160' x2='150' y2='40' stroke='%23111214' stroke-width='38' stroke-linecap='round'/%3E%3Cline x1='50' y1='160' x2='150' y2='40' stroke='%23E3D3B4' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#111214;--sand:#E3D3B4;--gold:#F2B630;--gold2:#D99A12;--line:#2A2D32;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--black);color:var(--sand);font:16px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 85% 0%,rgba(242,182,48,.12),transparent 70%);pointer-events:none}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:760px;margin:0 auto;padding:22px clamp(16px,4vw,32px)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--sand);text-decoration:none}
+.brand svg{width:40px;height:40px}
+.bt{display:flex;flex-direction:column;line-height:1.1}
+.bt b{font:400 19px "Archivo Black",sans-serif;letter-spacing:.02em}.bt b i{font-style:normal;color:var(--gold)}
+.bt small{font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lang{display:flex;border:1.5px solid #3a3d42;border-radius:999px;padding:3px}
+.lang button{font:700 13px Montserrat,sans-serif;border:0;background:none;color:var(--sand);padding:7px 13px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sand);color:var(--black)}
+main{position:relative;max-width:760px;margin:0 auto;padding:8px clamp(16px,4vw,32px) 64px}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Archivo Black",sans-serif;margin:24px 0 12px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{color:#B7A887;font-size:17px;margin:0 0 32px;max-width:560px}
+form{background:#16181B;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;box-shadow:0 30px 80px -40px #000}
+.f{display:flex;flex-direction:column;gap:8px}.full{grid-column:1/-1}
+label,legend{font-weight:700;font-size:14px;color:#D9CCAF}
+input,textarea{font:500 16px Montserrat,sans-serif;color:var(--sand);background:#1C1E21;border:1.5px solid #34373c;border-radius:12px;padding:14px 16px;min-height:52px;width:100%;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,182,48,.18)}
+fieldset{border:0;margin:0;padding:0}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px;margin-top:8px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{cursor:pointer;line-height:0;padding:2px}
+.stars svg{width:44px;height:44px;fill:#2B2E33;transition:fill .2s,transform .25s var(--ease)}
+.stars label:hover svg,.stars label:hover~label svg,.stars input:checked~label svg{fill:var(--gold)}
+.stars label:hover svg{transform:scale(1.12)}
+.stars input:focus-visible+label svg{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.ok{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px;color:#D9CCAF;cursor:pointer}
+.ok input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.btn{grid-column:1/-1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;font:700 17px Montserrat,sans-serif;border:0;cursor:pointer;background:var(--gold);color:var(--black);box-shadow:0 10px 30px -10px rgba(242,182,48,.6);transition:transform .3s var(--ease),background .2s}
+.btn:hover{background:#FFC547;transform:translateY(-2px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
+#msg{grid-column:1/-1;margin:0;font-weight:600;min-height:1.5em;color:var(--gold)}
+.mailbid{grid-column:1/-1;justify-self:start;padding:.8em 1.4em;border-radius:999px;border:2px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none}
+.mailbid[hidden]{display:none}
+.hp{position:absolute;left:-9999px}
+.thanks{display:none;text-align:center;padding:48px 20px;background:#16181B;border:1px solid var(--line);border-radius:26px}
+.thanks svg{width:84px;height:84px}
+.thanks h2{font:400 32px "Archivo Black",sans-serif;margin:18px 0 8px}
+.thanks p{color:#B7A887;margin:0 0 24px}
+.thanks a{color:var(--gold);font-weight:700}
+.done form,.done .lede{display:none}.done .thanks{display:block;animation:pop .6s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+footer{position:relative;text-align:center;color:#8E8270;font-size:14px;padding:0 16px 40px}
+footer a{color:var(--sand);white-space:nowrap}
+@media(max-width:600px){form{grid-template-columns:1fr}.stars svg{width:40px;height:40px}.bt small{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 200 200"><circle cx="100" cy="100" r="58" fill="none" stroke="#F2B630" stroke-width="24"/><line x1="44" y1="166" x2="156" y2="34" stroke="#111214" stroke-width="38" stroke-linecap="round"/><line x1="44" y1="166" x2="156" y2="34" stroke="#E3D3B4" stroke-width="18" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+</defs></svg>
+<header>
+  <a class="brand" href="/" aria-label="Zero Dust Co. home"><svg aria-hidden="true"><use href="#mark"/></svg><span class="bt"><b>ZERO DUST <i>CO.</i></b><small>Construction cleaning</small></span></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" lang="en">EN</button><button type="button" data-l="es" aria-pressed="false" lang="es">ES</button></div>
+</header>
+<main id="main">
+  <h1>How did we <em>do?</em></h1>
+  <p class="lede">Thanks for working with Zero Dust Co. Your feedback takes one minute and helps other builders know what to expect.</p>
+  <form id="rform" novalidate>
+    <fieldset class="full">
+      <legend>Your rating</legend>
+      <div class="stars" id="stars">
+        <input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5 stars"><svg aria-hidden="true"><use href="#star"/></svg><span class="hp">5 stars</span></label>
+        <input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4 stars"><svg aria-hidden="true"><use href="#star"/></svg><span class="hp">4 stars</span></label>
+        <input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3 stars"><svg aria-hidden="true"><use href="#star"/></svg><span class="hp">3 stars</span></label>
+        <input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2 stars"><svg aria-hidden="true"><use href="#star"/></svg><span class="hp">2 stars</span></label>
+        <input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1 star"><svg aria-hidden="true"><use href="#star"/></svg><span class="hp">1 star</span></label>
+      </div>
+    </fieldset>
+    <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div class="f"><label for="role">Company and role</label><input id="role" name="company" autocomplete="organization" placeholder="e.g. Superintendent, ABC Builders"></div>
+    <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+    <div class="f"><label for="project">Project</label><input id="project" name="project" placeholder="e.g. Tenant improvement, Glendale"></div>
+    <div class="f full"><label for="text">Your review</label><textarea id="text" name="review" required></textarea></div>
+    <label class="ok full"><input type="checkbox" id="okpost" name="ok_to_post" checked><span>Zero Dust Co. may post this review on its website with my first name, last initial and company.</span></label>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Send review</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <a id="mailrev" class="mailbid" href="mailto:info@zerodustco.com" hidden>Email this review</a>
+  </form>
+  <div class="thanks" role="status">
+    <svg aria-hidden="true"><use href="#mark"/></svg>
+    <h2>Thank you!</h2>
+    <p>We read every review. It means a lot to a new crew.</p>
+    <a href="/">Back to zerodustco.com</a>
+  </div>
+</main>
+<footer>Zero Dust Co. LLC · Phoenix, Arizona · <a href="tel:+16234987514">(623) 498-7514</a></footer>
+<script>
+const FORM_URL = 'https://script.google.com/macros/s/AKfycbzJ8t41hZXq7LhiiT0KwQtowYof5tlrf217mhFX_Oca7bdtIrOnZYEm1tWYTxq5Z2cz/exec'; /* same Google script as the bid form: emails info@ */
+const ES = {"How did we": "¿Cómo lo", "do?": "hicimos?", "Thanks for working with Zero Dust Co. Your feedback takes one minute and helps other builders know what to expect.": "Gracias por trabajar con Zero Dust Co. Su opinión toma un minuto y ayuda a otros constructores a saber qué esperar.", "Your rating": "Su calificación", "Your name": "Su nombre", "Company and role": "Empresa y puesto", "Email": "Correo electrónico", "Project": "Proyecto", "Your review": "Su reseña", "Zero Dust Co. may post this review on its website with my first name, last initial and company.": "Zero Dust Co. puede publicar esta reseña en su sitio web con mi nombre, la inicial de mi apellido y mi empresa.", "Send review": "Enviar reseña", "Email this review": "Enviar por correo", "Thank you!": "¡Gracias!", "We read every review. It means a lot to a new crew.": "Leemos cada reseña. Significa mucho para un equipo nuevo.", "Back to zerodustco.com": "Volver a zerodustco.com", "Construction cleaning": "Limpieza de construcción", "Leave a review | Zero Dust Co.": "Deje una reseña | Zero Dust Co.", "e.g. Superintendent, ABC Builders": "ej. Superintendente, ABC Builders", "e.g. Tenant improvement, Glendale": "ej. Mejoras para inquilino, Glendale", "Please pick a star rating and write a few words.": "Elija una calificación y escriba unas palabras.", "Sending...": "Enviando...", "We couldn't send this automatically. Tap below to email it to us.": "No pudimos enviarlo automáticamente. Toque abajo para enviárnoslo por correo.", "Language": "Idioma", "Zero Dust Co. home": "Inicio de Zero Dust Co."};
+let lang = 'en';
+const T = s => lang === 'es' && ES[s] ? ES[s] : s;
+const $ = s => document.querySelector(s);
+const nodes = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+for (let n; (n = walk.nextNode());) { const k = n.nodeValue.trim(); if (ES[k]) nodes.push({n, en: n.nodeValue, k}); }
+const attrs = [...document.querySelectorAll('[placeholder],[aria-label]')].map(el => { const a = el.hasAttribute('placeholder') ? 'placeholder' : 'aria-label'; return {el, a, k: el.getAttribute(a)}; });
+const titleEN = document.title;
+function setLang(l, save) {
+  lang = l === 'es' ? 'es' : 'en';
+  document.documentElement.lang = lang;
+  nodes.forEach(o => o.n.nodeValue = lang === 'es' ? o.en.replace(o.k, ES[o.k]) : o.en);
+  attrs.forEach(o => o.el.setAttribute(o.a, T(o.k)));
+  document.title = T(titleEN);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  if (save) try { localStorage.setItem('zdc-lang-choice', lang); } catch {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l, true)));
+let saved = null; try { saved = localStorage.getItem('zdc-lang-choice'); } catch {}
+setLang(location.hash === '#es' ? 'es' : saved || 'en');
+
+const form = $('#rform'), msg = $('#msg'), mailrev = $('#mailrev');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const stars = +((form.querySelector('input[name=stars]:checked') || {}).value || 0);
+  const text = $('#text').value.trim(), name = $('#name').value.trim();
+  if (!stars || !text || !name) { msg.textContent = T('Please pick a star rating and write a few words.'); (!stars ? $('#s5') : !name ? $('#name') : $('#text')).focus(); return; }
+  if (form._honey.value) return;
+  const ok = $('#okpost').checked ? 'Yes' : 'No';
+  const project = $('#project').value.trim();
+  const data = {
+    name, company: $('#role').value.trim(), email: $('#email').value.trim(),
+    details: 'Rating: ' + '★'.repeat(stars) + '☆'.repeat(5 - stars) + ' (' + stars + '/5)\n' + (project ? 'Project: ' + project + '\n' : '') + 'OK to post on website: ' + ok + '\n\nReview:\n' + text,
+    _subject: 'New review: ' + stars + '/5 from ' + name + (lang === 'es' ? ' (Spanish site)' : '')
+  };
+  const btn = form.querySelector('button'); btn.disabled = true; mailrev.hidden = true; msg.textContent = T('Sending...');
+  try {
+    const ctl = new AbortController(); const tmo = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(FORM_URL, {method: 'POST', signal: ctl.signal, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
+    clearTimeout(tmo);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) === 'false') throw 0;
+    document.body.classList.add('done'); scrollTo({top: 0});
+  } catch {
+    msg.textContent = T("We couldn't send this automatically. Tap below to email it to us.");
+    mailrev.href = 'mailto:info@zerodustco.com?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent((data.company ? data.company + '\n' : '') + data.details);
+    mailrev.hidden = false;
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
